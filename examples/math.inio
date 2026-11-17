@@ -2,5 +2,5 @@
     & CON(0, c) ~ @succ & CON(c, DUP(a, d)) ~ @succ 
     & CON(d, b) ~ @decr
  
-@decr = CON(a, CON(a, 1))
-@succ = CON(CON(1, a), a)
+@decr = CON(CON(ERA(), a), a)
+@succ = CON(a, CON(1, a))

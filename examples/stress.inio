@@ -1,29 +1,29 @@
-@num     = 2 
+@num     = 2
 @sum_num = 4096
 
 @root = a
     & @fun ~ CON(@num, a)
 
 @sum = CON(
-    a,
-    DUP(b, SWI(CON(@sum, 0), +(b, a)))
+    DUP(b, SWI(CON(@sum, 0), +(b, a))),
+    a
 )
 
 @fun = CON(
-    a,
     DUP(
         DUP(
-            SWI(CON(CON(@fun, ERA()), @sum), b),
+            SWI(CON(CON(ERA(), @fun), @sum), b),
             SWI(CON(
                 CON(
-                    CON(DUP(c, d), DUP(+(e, f), e)),
-                    DUP(d, c)
+                    DUP(d, c),
+                    CON(DUP(c, d), DUP(+(e, f), e))
                 ),
                 CON(@sum_num, g)
             ), b)
         ),
         SWI(CON(
-            CON(f, ERA()), g
+            CON(ERA(), f), g
         ), a)
-    )
+    ),
+    a
 )

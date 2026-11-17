@@ -3,6 +3,6 @@
     & @five_if_is_not_zero_else_three ~ CON(1, b)
 
 @five_if_is_not_zero_else_three = CON(
-    a,
-    SWI(CON(5, 3), a)
+    SWI(CON(5, 3), a),
+    a
 )

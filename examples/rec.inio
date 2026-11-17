@@ -2,23 +2,21 @@
 
 @root = CON(a, b)
     & @rec_sum ~ CON(@num, a)
-    & @rec_sum_acc ~ CON(CON(@num, @acc_base), b) 
+    & @rec_sum_acc ~ CON(CON(@num, @acc_base), b)
 
 @rec_sum = CON(
-    a,
-    DUP(b, SWI(CON(@rec_sum, 0), +(b, a)))
+    DUP(b, SWI(CON(@rec_sum, 0), +(b, a))),
+    a
 )
 
 @acc_base = 0
 @rec_sum_acc = CON(
-    a,
     CON(
-        DUP(b, c), 
         DUP(
-            +(c, d), 
+            +(c, d),
             SWI(
                 CON(
-                    CON(@rec_sum_acc, e),
+                    CON(e, @rec_sum_acc),
                     b
                 ),
                 CON(
@@ -26,6 +24,8 @@
                     a
                 )
             )
-        )
-    )
+        ),
+        DUP(b, c)
+    ),
+    a
 )

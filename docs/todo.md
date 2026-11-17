@@ -48,8 +48,10 @@
     - how to make concurrently safe?
     - can help with async and lazy evals, not sure
 - switch from lafont IC to SIC
-  - gamma to zeta (easy)
-  - refactor examples
+  - [done] gamma to zeta: CON-CON annihilation is now straight (symmetric), no
+    twist. cond rewired to match; examples re-encoded to the straight-beta
+    convention. Golden tests in runtime_test.odin lock in the new normal forms.
+  - [done] refactor examples (and embedded CLOSED test programs)
   - explore code/decoder breakdown of @refs
     - can polarity be used to inform us of anything about a project?
   - switch to SIC style of naming (project/code/decoder/agents/etc)

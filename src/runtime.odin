@@ -459,14 +459,9 @@ annihilate :: proc(program: ^Program, redex: Pair) {
 	node_a := arena.at(&program.nodes, address_a)^
 	node_b := arena.at(&program.nodes, address_b)^
 
-	#partial switch a.tag {
-	case .CON:
-		link(program, {node_a.left, node_b.right})
-		link(program, {node_a.right, node_b.left})
-	case .DUP, .SWI, .OPE:
-		link(program, {node_a.left, node_b.left})
-		link(program, {node_a.right, node_b.right})
-	}
+	// Annihilation connects matching auxiliary ports, including for CON.
+	link(program, {node_a.left, node_b.left})
+	link(program, {node_a.right, node_b.right})
 
 	delete_node(program, address_a)
 	delete_node(program, address_b)
@@ -705,11 +700,13 @@ cond :: proc(program: ^Program, redex: Pair) {
 		value = transmute(u32)((transmute(f32)value) - 1)
 	}
 
+	// The branch constructor is CON(nonzero, zero). Put ERA in the
+	// unselected branch's slot.
 	if is_zero {
 		node_con := create_node(
 			program,
 			.CON,
-			{pair.right, {tag = .ERA, data = transmute(u32)Empty{}}},
+			{{tag = .ERA, data = transmute(u32)Empty{}}, pair.right},
 		)
 
 		link(program, {pair.left, node_con})
@@ -727,7 +724,7 @@ cond :: proc(program: ^Program, redex: Pair) {
 		node_con2 := create_node(
 			program,
 			.CON,
-			{{tag = .ERA, data = transmute(u32)Empty{}}, node_con1},
+			{node_con1, {tag = .ERA, data = transmute(u32)Empty{}}},
 		)
 
 		link(program, {pair.left, node_con2})
